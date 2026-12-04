@@ -336,7 +336,7 @@
       "type": "video",
       "aspect": "16/9",
       "video": "media/video/4-cafe-3d-motion.mp4",
-      "poster": "media/poster/1-cafe-3d-motion.jpg",
+      "poster": "media/poster/1-cafe-counter-poster.jpg",
       "title": {
         "en": "Cafe counter and latte art (demo preview)",
         "ar": "بار المقهى وفنّ اللاتيه (عرض تجريبي)"
@@ -351,7 +351,7 @@
       "type": "video",
       "aspect": "9/16",
       "video": "media/video/5-cafe-3d-motion-vertical.mp4",
-      "poster": "media/poster/2-cafe-3d-motion-vertical.jpg",
+      "poster": "media/poster/2-cafe-latte-poster.jpg",
       "title": {
         "en": "Cafe cut, vertical 9:16 (demo preview)",
         "ar": "نسخة المقهى الرأسية 9:16 (عرض تجريبي)"
