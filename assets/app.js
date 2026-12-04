@@ -2,8 +2,8 @@
   var page=document.body.dataset.page, C, lang=(localStorage.getItem('lang')||(navigator.language||'').slice(0,2)==='ar'&&'ar')||'en';
   if(new URLSearchParams(location.search).get('lang'))lang=new URLSearchParams(location.search).get('lang');
   var cat=new URLSearchParams(location.search).get('cat')||'all';
-  var T={en:{work:'Work',services:'Services',contact:'Contact',home:'Portfolio',lang:'العربية',all:'All',samples:'Selected work',samplesSub:'Pieces I made and edited. Tap any card to play it.',proof:'Proof of language work',proofSub:'Download the real files.',watch:'Watch the 44 s showreel',hire:'Services',emailMe:'Email me',ready:'Have a video or a text to translate?',readySub:'Send it with a line about what you need. I reply by email.',what:'What I do',how:'How it works',close:'Close',more:'See the work behind this',seeAll:'See all work',pricing:'Pricing',about:'About the work',role:'Role',tools:'Tools',goal:'Goal'},
-    ar:{work:'الأعمال',services:'الخدمات',contact:'تواصل',home:'معرض الأعمال',lang:'English',all:'الكل',samples:'أعمال مختارة',samplesSub:'أعمال أنجزتها وحرّرتها بنفسي. اضغط أي بطاقة للتشغيل.',proof:'نماذج من عملي اللغوي',proofSub:'حمّل الملفات كاملة.',watch:'شاهد ريل الأعمال (٤٤ ثانية)',hire:'الخدمات',emailMe:'راسلني بالبريد',ready:'لديك فيديو أو نص تريد ترجمته؟',readySub:'أرسله مع سطر يشرح المطلوب، وسأرد عليك بالبريد.',what:'ما أقدمه',how:'كيف يسير العمل',close:'إغلاق',more:'شاهد العمل المرتبط',seeAll:'كل الأعمال',pricing:'الأسعار',about:'عن الأعمال',role:'الدور',tools:'الأدوات',goal:'الهدف'}};
+  var T={en:{work:'Work',services:'Services',contact:'Contact',home:'Portfolio',lang:'العربية',all:'All',samples:'Selected work',samplesSub:'Pieces I made and edited. Tap any card to play it.',comm:'Commercial samples',commSub:'Demo previews made in-house for the kinds of businesses I work with: cafes, restaurants and product brands.',proof:'Proof of language work',proofSub:'Download the real files.',watch:'Watch the 44 s showreel',hire:'Services',emailMe:'Email me',ready:'Have a video or a text to translate?',readySub:'Send it with a line about what you need. I reply by email.',what:'What I do',how:'How it works',close:'Close',more:'See the work behind this',seeAll:'See all work',pricing:'Pricing',about:'About the work',role:'Role',tools:'Tools',goal:'Goal'},
+    ar:{work:'الأعمال',services:'الخدمات',contact:'تواصل',home:'معرض الأعمال',lang:'English',all:'الكل',samples:'أعمال مختارة',samplesSub:'أعمال أنجزتها وحرّرتها بنفسي. اضغط أي بطاقة للتشغيل.',comm:'نماذج تجارية',commSub:'عروض تجريبية من إنتاجي لنوع الأعمال التي أعمل معها: مقاهٍ ومطاعم وعلامات منتجات.',proof:'نماذج من عملي اللغوي',proofSub:'حمّل الملفات كاملة.',watch:'شاهد ريل الأعمال (٤٤ ثانية)',hire:'الخدمات',emailMe:'راسلني بالبريد',ready:'لديك فيديو أو نص تريد ترجمته؟',readySub:'أرسله مع سطر يشرح المطلوب، وسأرد عليك بالبريد.',what:'ما أقدمه',how:'كيف يسير العمل',close:'إغلاق',more:'شاهد العمل المرتبط',seeAll:'كل الأعمال',pricing:'الأسعار',about:'عن الأعمال',role:'الدور',tools:'الأدوات',goal:'الهدف'}};
   var ICON={subtitle:'CC',reel:'▶',explainer:'✎',"3d":'3D',mic:'♪',doc:'❑',thumb:'▦'};
   var L=function(o){return o&&typeof o==='object'?(o[lang]||o.en):o};
   var t=function(k){return T[lang][k]};
@@ -33,7 +33,7 @@
     $('#grid').innerHTML=list.map(card).join('');
     document.querySelectorAll('#grid [data-v]').forEach(function(b){b.onclick=function(){play(b.dataset.v)}});
   }
-  function find(id){var r=null;C.items.forEach(function(i){if(i.id===id)r=i;(i.extras||[]).forEach(function(x){if(x.id===id)r=x.kind==='image'?{image:x.poster,title:x.label,poster:x.poster}:{video:x.video,poster:x.poster,title:{en:L(i.title)+' · '+L(x.label),ar:L(i.title)+' · '+L(x.label)}}})});return r}
+  function find(id){var r=null;(C.items.concat(C.commercial||[])).forEach(function(i){if(i.id===id)r=i;(i.extras||[]).forEach(function(x){if(x.id===id)r=x.kind==='image'?{image:x.poster,title:x.label,poster:x.poster}:{video:x.video,poster:x.poster,title:{en:L(i.title)+' · '+L(x.label),ar:L(i.title)+' · '+L(x.label)}}})});return r}
   function play(id){
     var it=find(id),d=$('#dlg');
     d.innerHTML=(it.image?'<img draggable="false" style="width:100%;max-height:82vh;object-fit:contain" src="'+it.image+'" alt="">':'<video controls controlsList="nodownload" autoplay playsinline src="'+it.video+'" poster="'+it.poster+'"></video>')+'<div class="cap"><span>'+esc(L(it.title))+'</span><button id="x">'+t('close')+'</button></div>';
@@ -47,6 +47,7 @@
     '<div class="hero"><div><h1>'+esc(L(s.tagline))+'</h1><p class="lead">'+esc(L(s.role))+'</p><div class="btns"><a class="btn pri" href="#work">'+t('samples')+'</a><a class="btn" href="services.html">'+t('hire')+'</a><a class="btn" href="mailto:'+s.email+'">'+t('emailMe')+'</a></div></div>'+
     '<div class="reel"><video controls controlsList="nodownload" playsinline preload="metadata" poster="'+feat.poster+'" src="'+feat.video+'"></video></div></div>'+
     '<div class="note"><b>'+t('about')+':</b> '+esc(L(s.honesty))+'</div>'+
+    '<section id="commercial"><h2>'+t('comm')+'</h2><p class="sub">'+t('commSub')+'</p><div class="grid" id="cgrid">'+(C.commercial||[]).map(card).join('')+'</div><p class="credit" style="font-size:13px;opacity:.75;margin-top:10px">Music: The Long Dark by Scott Buckley (CC BY 3.0)</p></section>'+
     '<section id="work"><h2>'+t('samples')+'</h2><p class="sub">'+t('samplesSub')+'</p><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>'+
     '<section id="proof"><h2>'+t('proof')+'</h2><p class="sub">'+t('proofSub')+'</p><div class="dl">'+C.downloads.map(function(d){return '<a href="'+d.file+'" download><strong>'+esc(L(d.title))+'</strong><small>'+esc(L(d.note))+'</small></a>'}).join('')+'</div></section>'+
     '<section><div class="cta"><h2>'+t('ready')+'</h2><p class="sub">'+t('readySub')+'</p><div class="btns" style="justify-content:center"><a class="btn pri" href="mailto:'+s.email+'">'+s.email+'</a><a class="btn" href="services.html">'+t('hire')+'</a></div></div></section></main>'+foot()+'<dialog id="dlg"></dialog>';
@@ -54,6 +55,7 @@
     $('#filters').innerHTML=C.categories.map(function(c){return '<button data-c="'+c.id+'" class="'+(c.id===cat?'on':'')+'">'+esc(L(c.label))+'</button>'}).join('');
     document.querySelectorAll('#filters button').forEach(function(b){b.onclick=function(){cat=b.dataset.c;document.querySelectorAll('#filters button').forEach(function(x){x.classList.toggle('on',x===b)});grid()}});
     grid();
+    document.querySelectorAll('#cgrid [data-v]').forEach(function(b){b.onclick=function(){play(b.dataset.v)}});
   }
   function services(){
     var S=C.site,V=C.services,p=V.pricing;
