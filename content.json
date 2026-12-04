@@ -330,6 +330,53 @@
       "lead": null
     }
   ],
+  "commercial": [
+    {
+      "id": "cafe-3d-motion",
+      "type": "video",
+      "aspect": "16/9",
+      "video": "media/video/4-cafe-3d-motion.mp4",
+      "poster": "media/poster/1-cafe-3d-motion.jpg",
+      "title": {
+        "en": "Cafe counter and latte art (demo preview)",
+        "ar": "بار المقهى وفنّ اللاتيه (عرض تجريبي)"
+      },
+      "desc": {
+        "en": "Cafe interior and product close-up in stylised 3D motion. Demo preview, made in-house.",
+        "ar": "مقهى من الداخل ولقطة قريبة للمنتج بحركة ثلاثية الأبعاد منمّقة. عرض تجريبي من إنتاجي."
+      }
+    },
+    {
+      "id": "cafe-3d-motion-vertical",
+      "type": "video",
+      "aspect": "9/16",
+      "video": "media/video/5-cafe-3d-motion-vertical.mp4",
+      "poster": "media/poster/2-cafe-3d-motion-vertical.jpg",
+      "title": {
+        "en": "Cafe cut, vertical 9:16 (demo preview)",
+        "ar": "نسخة المقهى الرأسية 9:16 (عرض تجريبي)"
+      },
+      "desc": {
+        "en": "The same cafe cut in vertical 9:16, ready for reels. Demo preview, made in-house.",
+        "ar": "نفس مشهد المقهى بنسخة رأسية 9:16 جاهزة للريلز. عرض تجريبي من إنتاجي."
+      }
+    },
+    {
+      "id": "lumen-candle-ad-vertical",
+      "type": "video",
+      "aspect": "9/16",
+      "video": "media/video/6-lumen-candle-ad-vertical.mp4",
+      "poster": "media/poster/3-lumen-candle-ad-vertical.jpg",
+      "title": {
+        "en": "Lumen candle ad, vertical (demo preview)",
+        "ar": "إعلان شموع Lumen الرأسي (عرض تجريبي)"
+      },
+      "desc": {
+        "en": "Bilingual Arabic/English product ad with kinetic type, for an invented candle brand. Demo preview, made in-house.",
+        "ar": "إعلان منتج ثنائي اللغة (عربي/إنجليزي) بخطوط متحركة، لعلامة شموع متخيّلة. عرض تجريبي من إنتاجي."
+      }
+    }
+  ],
   "downloads": [
     {
       "title": {
